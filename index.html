@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tresquintos, encuestas, pronósticos electorales y aprobación presidencial</title>
+    <meta name="description" content="Promedios de encuestas y pronósticos electorales (TSM) y aprobación presidencial según las encuestas (SST) para más de 50 países. Inteligencia electoral y análisis político.">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tresquintos.cl/">
+    <meta property="og:title" content="Tresquintos, encuestas, pronósticos electorales y aprobación presidencial">
+    <meta property="og:description" content="Promedios de encuestas y pronósticos electorales (TSM) y aprobación presidencial según las encuestas (SST) para más de 50 países. Inteligencia electoral y análisis político.">
+    <meta property="og:image" content="https://tresquintos.cl/images/pc-sm.png"><meta property="og:image:width" content="240"><meta property="og:image:height" content="240">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary">
+    <meta property="twitter:url" content="https://tresquintos.cl/">
+    <meta property="twitter:title" content="Tresquintos, encuestas, pronósticos electorales y aprobación presidencial">
+    <meta property="twitter:description" content="Promedios de encuestas y pronósticos electorales (TSM) y aprobación presidencial según las encuestas (SST) para más de 50 países. Inteligencia electoral y análisis político.">
+    <meta property="twitter:image" content="https://tresquintos.cl/images/pc-sm.png">
+    
+    <link rel="canonical" href="https://tresquintos.cl/">
+    <meta name="keywords" content="pronóstico electoral, encuestas, inteligencia electoral, análisis político, agregador de encuestas, machine learning, estadística, Chile, América Latina, Tresquintos">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Tresquintos", "url": "https://tresquintos.cl/", "logo": "https://tresquintos.cl/images/pc.png", "founder": {"@type": "Person", "name": "Kenneth Bunker"}, "sameAs": ["https://twitter.com/tresquintos", "https://www.linkedin.com/company/tresquintos", "https://github.com/tresquintos", "https://instagram.com/3quintos"]}</script>
+    <link rel="alternate" hreflang="es" href="https://tresquintos.cl/">
+    <link rel="alternate" hreflang="en" href="https://tresquintos.cl/en/"><link rel="alternate" hreflang="x-default" href="https://tresquintos.cl/en/">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#b91d47">
+    <meta name="theme-color" content="#ffffff">
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DBCQXP37FZ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-DBCQXP37FZ');
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #ffffff;
+            color: #000000;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #000000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-header {
+            display: flex;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .status {
+            font-size: 0.65rem;
+            color: #999;
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            padding: 6rem 0 4rem 0;
+            text-align: center;
+        }
+
+        .hero-logo-img {
+            max-width: 75px;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .content-section {
+            max-width: 700px;
+            margin: 0 auto 4rem auto;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        .services-inline {
+            margin: 2rem 0;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .values-inline {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 3rem 0 2rem 0;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #000;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 3rem 0 4rem 0;
+        }
+
+        .btn {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.8rem 2rem;
+            border: 1px solid #000000;
+            background: #ffffff;
+            color: #000000;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .btn:hover {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .footer {
+            padding: 2rem 0;
+            border-top: 1px solid #000000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.7rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-link {
+            color: #666;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+
+        .footer-link:hover {
+            color: #000;
+        }
+
+        .copyright {
+            font-size: 0.7rem;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+
+            .hero {
+                padding: 4rem 0 3rem 0;
+            }
+
+            .values-inline {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .footer {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+        }
+.status a.lng{color:#000;text-decoration:none;border-left:1px solid #ccc;padding-left:.8rem;margin-left:.8rem}
+.status a.lng:hover{text-decoration:underline}
+.status a.tsm{color:#000;font-weight:600;text-decoration:none;margin-right:1.2rem}
+.status a.tsm:hover{text-decoration:underline}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-header">
+                <span class="brand">TRESQUINTOS</span>
+            </div>
+            <div class="status"><a class="tsm" href="/tsm/">TSM</a><a class="tsm" href="/sst/">SST</a>2026<a class="lng" href="/en/" hreflang="en">EN</a></div>
+        </header>
+
+        <section class="hero">
+            <!-- NEW LOGO since 2026-12-17: /images/pc.png now holds the new Tresquintos pixel computer. Old logo removed. See /_logo-change-2026-12-17/NOTES.md. -->
+            <img src="/images/pc.png" alt="Tresquintos" class="hero-logo-img">
+            <h1 class="hero-title">Inteligencia Electoral<br>y Análisis Político</h1>
+            <p class="hero-subtitle">
+                Tecnología computacional avanzada aplicada a lógicas políticas. Machine learning, estadística y procesamiento de datos para organizaciones que requieren inteligencia estratégica.
+            </p>
+
+            <div class="content-section">
+                <div class="services-inline">
+                    Machine Learning • Estadística Computacional • Análisis Electoral • Inteligencia Electoral • Comunicación Estrátegica • Plataformas Tecnológicas
+                </div>
+            </div>
+
+            <div class="values-inline">
+                <span>Discreto</span>
+                <span>Inmediato</span>
+                <span>Sostenible</span>
+                <span>Riguroso</span>
+            </div>
+
+            <div class="btn-group">
+                <a href="mailto:comunicaciones@tresquintos.cl?subject=Consulta%20comercial" class="btn btn-primary">Consultas comerciales</a>
+                <a href="https://twitter.com/tresquintos" class="btn" target="_blank">Seguir</a>
+            </div>
+        </section>
+
+        <!--seo:countries--><style>.hl{max-width:900px;margin:0 auto 3rem;font-size:.72rem;line-height:1.8;color:#999}.hl h2{font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;color:#666;margin:1.5rem 0 .4rem}.hl ul{list-style:none;padding:0;columns:4 160px;column-gap:1.5rem}.hl a{color:#666;text-decoration:none}.hl a:hover{color:#000}</style><nav class="hl" aria-label="Pronósticos electorales por país"><h2>Pronósticos electorales por país</h2><ul><li><a href="/tsm/germany/">Alemania</a></li><li><a href="/tsm/argentina/">Argentina</a></li><li><a href="/tsm/australia/">Australia</a></li><li><a href="/tsm/austria/">Austria</a></li><li><a href="/tsm/bolivia/">Bolivia</a></li><li><a href="/tsm/brazil/">Brasil</a></li><li><a href="/tsm/bulgaria/">Bulgaria</a></li><li><a href="/tsm/canada/">Canadá</a></li><li><a href="/tsm/czechia/">Chequia</a></li><li><a href="/tsm/chile/">Chile</a></li><li><a href="/tsm/colombia/">Colombia</a></li><li><a href="/tsm/south-korea/">Corea del Sur</a></li><li><a href="/tsm/costa-rica/">Costa Rica</a></li><li><a href="/tsm/croatia/">Croacia</a></li><li><a href="/tsm/denmark/">Dinamarca</a></li><li><a href="/tsm/ecuador/">Ecuador</a></li><li><a href="/tsm/el-salvador/">El Salvador</a></li><li><a href="/tsm/scotland/">Escocia</a></li><li><a href="/tsm/slovakia/">Eslovaquia</a></li><li><a href="/tsm/slovenia/">Eslovenia</a></li><li><a href="/tsm/spain/">España</a></li><li><a href="/tsm/united-states/">Estados Unidos</a></li><li><a href="/tsm/estonia/">Estonia</a></li><li><a href="/tsm/philippines/">Filipinas</a></li><li><a href="/tsm/finland/">Finlandia</a></li><li><a href="/tsm/france/">Francia</a></li><li><a href="/tsm/greece/">Grecia</a></li><li><a href="/tsm/guatemala/">Guatemala</a></li><li><a href="/tsm/honduras/">Honduras</a></li><li><a href="/tsm/hungary/">Hungría</a></li><li><a href="/tsm/indonesia/">Indonesia</a></li><li><a href="/tsm/ireland/">Irlanda</a></li><li><a href="/tsm/italy/">Italia</a></li><li><a href="/tsm/japan/">Japón</a></li><li><a href="/tsm/latvia/">Latvia</a></li><li><a href="/tsm/lithuania/">Lithuania</a></li><li><a href="/tsm/mexico/">México</a></li><li><a href="/tsm/moldova/">Moldova</a></li><li><a href="/tsm/norway/">Noruega</a></li><li><a href="/tsm/new-zealand/">Nueva Zelanda</a></li><li><a href="/tsm/netherlands/">Países Bajos</a></li><li><a href="/tsm/paraguay/">Paraguay</a></li><li><a href="/tsm/peru/">Perú</a></li><li><a href="/tsm/poland/">Polonia</a></li><li><a href="/tsm/portugal/">Portugal</a></li><li><a href="/tsm/united-kingdom/">Reino Unido</a></li><li><a href="/tsm/dominican-republic/">República Dominicana</a></li><li><a href="/tsm/romania/">Rumania</a></li><li><a href="/tsm/serbia/">Serbia</a></li><li><a href="/tsm/sweden/">Suecia</a></li><li><a href="/tsm/taiwan/">Taiwán</a></li><li><a href="/tsm/turkey/">Turquía</a></li><li><a href="/tsm/uruguay/">Uruguay</a></li><li><a href="/tsm/venezuela/">Venezuela</a></li></ul><h2>Aprobación presidencial por país</h2><ul><li><a href="/sst/germany/">Alemania · Friedrich Merz</a></li><li><a href="/sst/argentina/">Argentina · Javier Milei</a></li><li><a href="/sst/bolivia/">Bolivia · Rodrigo Paz</a></li><li><a href="/sst/brazil/">Brasil · Lula da Silva</a></li><li><a href="/sst/chile/">Chile · José Antonio Kast</a></li><li><a href="/sst/south-korea/">Corea del Sur · Lee Jae-myung</a></li><li><a href="/sst/ecuador/">Ecuador · Daniel Noboa</a></li><li><a href="/sst/el-salvador/">El Salvador · Nayib Bukele</a></li><li><a href="/sst/spain/">España · Pedro Sánchez</a></li><li><a href="/sst/united-states/">Estados Unidos · Donald Trump</a></li><li><a href="/sst/philippines/">Filipinas · Ferdinand Marcos Jr.</a></li><li><a href="/sst/france/">Francia · Emmanuel Macron</a></li><li><a href="/sst/mexico/">México · Claudia Sheinbaum</a></li><li><a href="/sst/peru/">Perú · Keiko Fujimori</a></li><li><a href="/sst/poland/">Polonia · Karol Nawrocki</a></li><li><a href="/sst/portugal/">Portugal · António José Seguro</a></li><li><a href="/sst/united-kingdom/">Reino Unido · Andy Burnham</a></li><li><a href="/sst/russia/">Rusia · Vladimir Putin</a></li><li><a href="/sst/taiwan/">Taiwán · Lai Ching-te</a></li><li><a href="/sst/uruguay/">Uruguay · Yamandú Orsi</a></li></ul></nav>
+<!--/seo:countries-->
+<footer class="footer">
+            <div class="copyright">© 2026 Tresquintos</div>
+            <div class="footer-links">
+                <a href="mailto:comunicaciones@tresquintos.cl?subject=Consulta%20comercial" class="footer-link">Soluciones</a>
+                <a href="https://twitter.com/tresquintos" class="footer-link" target="_blank">Twitter</a>
+                <a href="https://www.linkedin.com/company/tresquintos" class="footer-link" target="_blank">LinkedIn</a>
+                <a href="https://github.com/tresquintos" class="footer-link" target="_blank">GitHub</a>
+                <a href="https://instagram.com/3quintos" class="footer-link" target="_blank">Instagram</a>
+                <a href="/privacidad/" class="footer-link">Privacidad</a><a href="/terminos/" class="footer-link">Términos</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/js/topsecret.js"></script>
+    <script src="/js/cyberdelia.js"></script>
+
+    <!-- Finisce sempre così, con la morte.
+    Prima però c'è stata la vita,
+    nascosta sotto i bla, bla, bla, bla, bla.
+    È tutto sedimentato sotto il chiacchiericcio e il rumore:
+    il silenzio e il sentimento,
+    l'emozione e la paura,
+    gli sparuti incostanti sprazzi di bellezza
+    e poi lo squallore disgraziato e l'uomo miserabile.
+    Tutto sepolto nella coperta
+    dell'imbarazzo dello stare al mondo:
+    bla, bla, bla, bla.
+    Altrove c'è l'Altrove,
+    io non mi occupo dell'Altrove.
+    Dunque che questo romanzo abbia inizio.
+    In fondo è solo un trucco, si è solo un trucco. kb. -->
+</body>
+</html>

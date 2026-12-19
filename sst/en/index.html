@@ -159,4 +159,4 @@ cl.innerHTML=Object.keys(D).map(c=>{const T=D[c].terms,p=T[T.length-1];return `<
 cl.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)country(b.dataset.c)});
 upL.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)feat(+b.dataset.k)});
 (()=>{const h=decodeURIComponent(location.hash.slice(1));for(const c in D){if(h==c)return country(c);const k=D[c].terms.findIndex((p,i)=>tid(c,i)==h);if(k>=0)return country(c,k)}country('chile')})();
-</script></body></html>
+</script><script src="/assets/js/beta.js" defer></script></body></html>

@@ -105,7 +105,7 @@ html{scroll-behavior:smooth}
 <a href="https://instagram.com/3quintos" class="footer-link" target="_blank">Instagram</a> <a href="/en/privacy/" class="footer-link">Privacy</a> <a href="/en/terms/" class="footer-link">Terms</a></div></footer>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><button class="b x" id="close">Close</button><div id="mb"></div></div></div>
-<script src="/tsm/data.js?v=ca04baf1ee"></script><script>{
+<script src="/tsm/data.js?v=d92ea5ef7a"></script><script>{
 const LNI=1;const D=window.TSMD;for(const v of Object.values(D))for(const e of v)if(LNI&&e.cands_en)e.cands=e.cands_en;
 const ES={};
 const f1=x=>x==null?'':x.toFixed(1);
@@ -213,7 +213,7 @@ document.getElementById('grid').addEventListener('click',ev=>{const b=ev.target.
 }
 function open(i){const {n,e}=elecs[i],W=640,H=320,m={l:30,r:130,t:10,b:24},c=chart(e,W,H,m,true);
  const s=c.s+`<line class="xh" y1="${m.t}" y2="${H-m.b}" stroke="#999" visibility="hidden"/><rect x="${m.l}" y="0" width="${c.X(c.t1)-m.l+6}" height="${H}" fill="transparent"/>`;
- HSX=[e,c];mb.innerHTML=`<h2>${esc(ES[n]||n)} ${e.year}</h2><div class="sub">Election ${fd(dt(e.date))} · ${e.upcoming?`TSM estimate as of ${fd(c.t1)}, no result yet`:`TSM error <b>${f1(e.tsm_err)}</b> · poll error <b>${f1(e.poll_err)}</b>`}</div><div class="leg">${c.rk.map(j=>`<span>${swl(c.K[j])}${esc(e.cands[j])}</span>`).join('')}</div><div class="plot"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ES[n]||n)} ${e.year}, TSM forecast">${s}</svg><div class="tip"></div></div>${shareH(n,e)}`;
+ HSX=[e,c];mb.innerHTML=`<h2>${esc(ES[n]||n)} ${e.year}</h2><div class="sub">Election ${fd(dt(e.date))} · ${e.upcoming?`TSM estimate as of ${fd(c.t1)}, no result yet`:`TSM error <b>${f1(e.tsm_err)}</b> · poll error <b>${f1(e.poll_err)}</b>${e.poll_err_pub!=null?` (as published <b>${f1(e.poll_err_pub)}</b>)`:''}`}</div><div class="leg">${c.rk.map(j=>`<span>${swl(c.K[j])}${esc(e.cands[j])}</span>`).join('')}</div><div class="plot"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ES[n]||n)} ${e.year}, TSM forecast">${s}</svg><div class="tip"></div></div>${shareH(n,e)}`;
  modal.classList.add('on');
  const svg=mb.querySelector('.plot svg');const DY=[];{let i=0;const a=+dt(c.tr[0][0]),b=+dt(c.tr[c.tr.length-1][0]);for(let d=a;d<=b;d+=864e5){while(i+1<c.tr.length&&+dt(c.tr[i+1][0])<=d)i++;DY.push([d,i])}if(!DY.length||DY[DY.length-1][1]!=c.tr.length-1)DY.push([b,c.tr.length-1])}tipAt(svg,mb.querySelector('.tip'),W,DY.map(x=>c.X(new Date(x[0]))),k=>{const t=c.tr[DY[k][1]],last=k==DY.length-1;return `<b>${last?(e.upcoming?'TSM estimate today':'Final forecast'):fd(new Date(DY[k][0]))}</b><table>${c.rk.filter(j=>t[1][j]).map(j=>`<tr><td>${swl(c.K[j])}${esc(e.cands[j])}</td><td>${f1(t[1][j][0])}</td>${last&&!e.upcoming?`<td style="color:#999">${f1(e.result[j])}</td>`:''}</tr>`).join('')}</table>${last&&!e.upcoming?'<span style="color:#999">TSM and official result</span>':''}`},svg.querySelector('.xh'))}
 }</script><script src="/assets/js/beta.js" defer></script></body></html>

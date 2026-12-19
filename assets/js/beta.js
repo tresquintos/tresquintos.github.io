@@ -8,7 +8,8 @@
   var KEY = 'tqBeta';
   var st = {};
   try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
-  if (st.done || (st.hid && Date.now() - st.hid < 30 * 864e5)) return;
+  var force = /[?&]app(=|&|$)/.test(location.search);
+  if (!force && (st.done || (st.hid && Date.now() - st.hid < 30 * 864e5))) return;
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
 
   var en = (document.documentElement.lang || 'es').slice(0, 2) !== 'es';
@@ -147,6 +148,6 @@
     }).catch(function () { send.disabled = false; msg.textContent = T.err; });
   });
 
-  function mount() { document.body.appendChild(pill); document.body.appendChild(bg); }
+  function mount() { document.body.appendChild(pill); document.body.appendChild(bg); if (force) show(); }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 })();

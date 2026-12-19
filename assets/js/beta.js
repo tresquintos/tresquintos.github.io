@@ -35,12 +35,12 @@
   var css = '' +
     '.tqb-pill{position:fixed;right:1rem;bottom:1rem;z-index:50;display:flex;align-items:stretch;background:#fff;border:1px solid #000;font:500 .65rem Inter,-apple-system,sans-serif;letter-spacing:1px;text-transform:uppercase;box-shadow:0 2px 10px rgba(0,0,0,.08)}' +
     '.tqb-pill button{font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;color:#000;cursor:pointer;padding:.5rem .75rem}' +
-    '.tqb-pill .tqb-open:hover{background:#000;color:#fff}' +
+    '.tqb-pill .tqb-open{display:flex;align-items:center;gap:.45rem}.tqb-pill .tqb-open:hover{background:#000;color:#fff}' +
     '.tqb-pill .tqb-x{border-left:1px solid #000;padding:.5rem .55rem;color:#999}.tqb-pill .tqb-x:hover{color:#000}' +
     '.tqb-bg{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.75);display:none;align-items:center;justify-content:center;padding:1rem}' +
     '.tqb-bg.on{display:flex}' +
     '.tqb-box{position:relative;background:#fff;border:1px solid #000;width:100%;max-width:360px;max-height:100%;overflow:auto;padding:1.5rem;font-family:Inter,-apple-system,sans-serif;color:#000}' +
-    '.tqb-box h2{font-size:.75rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 .6rem}' +
+    '.tqb-box h2{display:flex;align-items:center;gap:.55rem;padding-right:1.5rem;font-size:.75rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 .6rem}' +
     '.tqb-box p{font-size:.8rem;line-height:1.55;color:#333;margin:0 0 1rem}' +
     '.tqb-box label{display:block;font-size:.6rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#666;margin:0 0 .3rem}' +
     '.tqb-box input[type=email],.tqb-box input[type=text]{display:block;width:100%;font:400 16px Inter,-apple-system,sans-serif;padding:.5rem .6rem;border:1px solid #ccc;border-radius:0;margin:0 0 .85rem;background:#fff;color:#000;-webkit-appearance:none;appearance:none}' +
@@ -70,7 +70,9 @@
 
   // pill
   var pill = el('div', { 'class': 'tqb-pill' });
-  var open = el('button', { 'class': 'tqb-open', type: 'button', 'aria-haspopup': 'dialog' }, T.pill);
+  var open = el('button', { 'class': 'tqb-open', type: 'button', 'aria-haspopup': 'dialog' });
+  open.appendChild(el('img', { src: '/images/pc.png', alt: '', width: '14', height: '13' }));
+  open.appendChild(document.createTextNode(T.pill));
   var x = el('button', { 'class': 'tqb-x', type: 'button', 'aria-label': T.hide, title: T.hide }, '×');
   pill.appendChild(open); pill.appendChild(x);
 
@@ -78,7 +80,9 @@
   var bg = el('div', { 'class': 'tqb-bg' });
   var box = el('div', { 'class': 'tqb-box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'tqb-h' });
   var close = el('button', { 'class': 'tqb-close', type: 'button', 'aria-label': T.close }, '×');
-  var h = el('h2', { id: 'tqb-h' }, T.title);
+  var h = el('h2', { id: 'tqb-h' });
+  h.appendChild(el('img', { src: '/images/pc.png', alt: '', width: '20', height: '19' }));
+  h.appendChild(document.createTextNode(T.title));
   var lead = el('p', {}, T.lead);
   var form = el('form', { novalidate: '' });
   var le = el('label', { 'for': 'tqb-e' }, T.email);
